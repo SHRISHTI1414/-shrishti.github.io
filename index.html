@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shrishti Yadav — AI & ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --blush: #F2C4C4;
+    --dusty: #D4A5A5;
+    --rose: #C47E7E;
+    --charcoal: #2A2A2A;
+    --mid: #6B6B6B;
+    --light: #9A9A9A;
+    --nyc: #1A1A2E;
+    --steel: #8899AA;
+    --accent: #E8B4B8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR ── */
+  body { cursor: none; }
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid var(--dusty);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.3s ease, opacity 0.3s;
+  }
+
+  /* ── SKYLINE BG ── */
+  .skyline-bg {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    height: 220px; z-index: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220'%3E%3Cpath fill='%232A2A2A' d='M0 220V140h20V80h10V60h10V80h10V70h15V40h5V20h10V40h5V70h15V80h10V60h10V80h10V140h20V220zm100 0V110h15V70h10V50h8V30h6V10h8V30h6V50h8V70h10V110h15V220zm120 0V90h12V50h15V20h10V0h12V20h10V50h15V90h12V220zm100 0V130h20V90h10V60h12V40h8V20h10V40h8V60h12V90h10V130h20V220zm120 0V100h18V60h10V30h15V10h10V30h15V60h10V100h18V220zm100 0V120h15V70h12V40h10V20h8V0h10V20h8V40h10V70h12V120h15V220zm120 0V80h20V50h12V20h10V0h12V20h10V50h12V80h20V220zm100 0V110h18V70h12V40h8V15h10V40h8V70h12V110h18V220zm120 0V90h15V55h12V25h10V5h12V25h10V55h12V90h15V220zm100 0V130h20V90h10V55h12V30h10V10h10V30h12V55h10V90h10V130h20V220z'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: bottom;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250, 247, 242, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212, 165, 165, 0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--charcoal);
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 140px 60px 80px;
+  }
+  .hero-inner { max-width: 800px; }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--rose);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 1.0;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: var(--steel);
+    font-weight: 400;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--mid);
+    max-width: 520px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+  .btn {
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    cursor: none;
+  }
+  .btn-primary {
+    background: var(--charcoal);
+    color: var(--cream);
+    border: 1px solid var(--charcoal);
+  }
+  .btn-primary:hover {
+    background: var(--rose);
+    border-color: var(--rose);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--charcoal);
+    border: 1px solid var(--dusty);
+  }
+  .btn-outline:hover {
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+
+  /* ── NYC TICKER ── */
+  .ticker-wrap {
+    position: relative; z-index: 1;
+    overflow: hidden;
+    border-top: 1px solid rgba(212,165,165,0.3);
+    border-bottom: 1px solid rgba(212,165,165,0.3);
+    padding: 14px 0;
+    background: rgba(250,247,242,0.5);
+  }
+  .ticker {
+    display: flex; gap: 60px;
+    white-space: nowrap;
+    animation: ticker 25s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--light);
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .ticker-item span { color: var(--rose); margin: 0 8px; }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; padding: 100px 60px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--charcoal);
+    margin-bottom: 60px;
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  /* ── ABOUT GRID ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 2;
+    color: var(--mid);
+    margin-bottom: 20px;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .stat-card {
+    padding: 36px 28px;
+    background: white;
+    border: 1px solid rgba(212,165,165,0.2);
+    transition: border-color 0.3s;
+  }
+  .stat-card:hover { border-color: var(--dusty); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--rose);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--light);
+  }
+
+  /* ── SKILLS ── */
+  .skills-section { background: var(--nyc); }
+  .skills-section .section-label { color: var(--accent); }
+  .skills-section .section-title { color: var(--cream); }
+  .skills-section .section-title em { color: var(--accent); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px;
+  }
+  .skill-group {
+    padding: 36px 28px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+  }
+  .skill-group:hover { background: rgba(255,255,255,0.04); }
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.55);
+    padding: 6px 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .skill-tag:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(232,180,184,0.08);
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .project-card {
+    padding: 48px 40px;
+    background: white;
+    border: 1px solid rgba(212,165,165,0.15);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blush), var(--rose));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(196,126,126,0.12); }
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--blush);
+    margin-bottom: 20px;
+  }
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    line-height: 1.85;
+    color: var(--mid);
+    margin-bottom: 28px;
+  }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--rose);
+    padding: 4px 10px;
+    background: rgba(242,196,196,0.15);
+    border-radius: 2px;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 2px; max-width: 780px; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 40px;
+    padding: 36px 0;
+    border-bottom: 1px solid rgba(212,165,165,0.2);
+    align-items: start;
+  }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--light);
+    padding-top: 4px;
+  }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  .exp-org {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--rose);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .exp-points { list-style: none; }
+  .exp-points li {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--mid);
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+  .exp-points li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--blush);
+    font-size: 0.8rem;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  .achievements-row { display: flex; flex-wrap: wrap; gap: 2px; }
+  .achievement-card {
+    flex: 1; min-width: 280px;
+    padding: 40px;
+    background: white;
+    border: 1px solid rgba(212,165,165,0.15);
+    display: flex; align-items: flex-start; gap: 20px;
+    transition: border-color 0.3s;
+  }
+  .achievement-card:hover { border-color: var(--dusty); }
+  .achievement-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .achievement-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .achievement-sub {
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--charcoal);
+    text-align: center;
+  }
+  .contact-section .section-label { color: var(--accent); }
+  .contact-section .section-title { color: var(--cream); margin-bottom: 20px; }
+  .contact-tagline {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 48px;
+    font-style: italic;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+  .contact-link {
+    padding: 14px 32px;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.6);
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1; position: relative;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,165,165,0.3), transparent);
+    margin: 0;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 24px 60px; }
+    section { padding: 80px 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    footer { flex-direction: column; gap: 8px; padding: 20px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+<div class="skyline-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Shrishti Yadav</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-tag">✦ AI & ML Engineer · Delhi, India</p>
+    <h1 class="hero-name">Shrishti<br/><em>Yadav</em></h1>
+    <p class="hero-sub">Building intelligent systems, one model at a time.</p>
+    <p class="hero-desc">
+      B.Tech student in CS (AI & ML) at ABES Engineering College. Building AI agents, 
+      analysing data, and shipping things that actually work — from ML pipelines to full-stack apps. 
+      Google AI Agents Intensive alum. Open source contributor. Startup nerd. Curious, always.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="mailto:yshrishti39@gmail.com" class="btn btn-outline">Say Hello</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Machine Learning <span>✦</span></span>
+    <span class="ticker-item">AI Agents <span>✦</span></span>
+    <span class="ticker-item">Google ADK <span>✦</span></span>
+    <span class="ticker-item">IBM Watson <span>✦</span></span>
+    <span class="ticker-item">TensorFlow <span>✦</span></span>
+    <span class="ticker-item">Open Source <span>✦</span></span>
+    <span class="ticker-item">Harvard HPAIR 2025 <span>✦</span></span>
+    <span class="ticker-item">AIR 56 · IIT Bombay NEC <span>✦</span></span>
+    <span class="ticker-item">E-Commerce Full Stack <span>✦</span></span>
+    <span class="ticker-item">Kaggle Competitions <span>✦</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Machine Learning <span>✦</span></span>
+    <span class="ticker-item">AI Agents <span>✦</span></span>
+    <span class="ticker-item">Google ADK <span>✦</span></span>
+    <span class="ticker-item">IBM Watson <span>✦</span></span>
+    <span class="ticker-item">TensorFlow <span>✦</span></span>
+    <span class="ticker-item">Open Source <span>✦</span></span>
+    <span class="ticker-item">Harvard HPAIR 2025 <span>✦</span></span>
+    <span class="ticker-item">AIR 56 · IIT Bombay NEC <span>✦</span></span>
+    <span class="ticker-item">E-Commerce Full Stack <span>✦</span></span>
+    <span class="ticker-item">Kaggle Competitions <span>✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <h2 class="section-title">A little about <em>me</em></h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        I'm a third-year CS (AI & ML) student who genuinely loves building things — 
+        from ML regression pipelines and NLP systems to full-stack e-commerce apps and 
+        AI agents powered by Google ADK and Gemini. I care about shipping real, working code.
+      </p>
+      <p>
+        I'm an E-Cell Event Coordinator at ABES, a GSSoC open source contributor, and 
+        part of a team that secured <strong>AIR 56 out of 4000+ teams</strong> at 
+        E-Summit 2025, IIT Bombay. I completed Google's AI Agents Intensive and built 
+        SCAA — a resume analyser agent using Gemini + Google ADK — as my capstone.
+      </p>
+      <p>
+        I write about AI, startups, and the cultural side of brand-building. 
+        Currently: iterating on projects and looking for opportunities where 
+        AI creates real impact.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">GitHub Repos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">AIR 56</div>
+        <div class="stat-label">IIT Bombay NEC</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1.8K+</div>
+        <div class="stat-label">LinkedIn Followers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2027</div>
+        <div class="stat-label">B.Tech Expected</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-label">02 — Skills</div>
+  <h2 class="section-title">What I <em>work with</em></h2>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Frameworks & Libraries</div>
+      <div class="skill-tags">
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">scikit-learn</span>
+        <span class="skill-tag">TensorFlow</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">XGBoost</span>
+        <span class="skill-tag">Streamlit</span>
+        <span class="skill-tag">Google ADK</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools & Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Hugging Face</span>
+        <span class="skill-tag">OpenAI API</span>
+        <span class="skill-tag">IBM Watson Studio</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Gemini API</span>
+        <span class="skill-tag">Kaggle</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Domains</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">AI Agents</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">API Development</span>
+        <span class="skill-tag">Full Stack</span>
+        <span class="skill-tag">Cloud Computing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">03 — Projects</div>
+  <h2 class="section-title">Things I've <em>built</em></h2>
+  <div class="projects-grid reveal">
+    <div class="project-card">
+      <div class="project-num">Project — 01</div>
+      <div class="project-name">Smart Career Application Assistant (SCAA)</div>
+      <p class="project-desc">
+        An AI agent built with Google ADK and Gemini 2.5 Flash that analyses resumes, 
+        extracts skills, recommends job roles, fetches real-time salary trends via Google Search, 
+        and auto-generates personalised cover letters. Built as a capstone for Google's AI Agents Intensive.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Google ADK</span>
+        <span class="stack-tag">Gemini 2.5</span>
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">pdfplumber</span>
+        <span class="stack-tag">google_search tool</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">Project — 02</div>
+      <div class="project-name">CareerBoost — AI Resume & LinkedIn Analyser</div>
+      <p class="project-desc">
+        An AI-powered tool that analyses resumes and LinkedIn profiles to surface improvement insights, 
+        flag gaps, and suggest targeted enhancements. Combines NLP parsing with structured feedback generation.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">NLP</span>
+        <span class="stack-tag">AI</span>
+        <span class="stack-tag">GitHub</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">Project — 03</div>
+      <div class="project-name">Salary Predictor App</div>
+      <p class="project-desc">
+        An ML regression model predicting salaries from experience, education, and skill set. 
+        Trained on a Kaggle dataset, deployed as a Streamlit app, and validated with R² and RMSE metrics.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">scikit-learn</span>
+        <span class="stack-tag">XGBoost</span>
+        <span class="stack-tag">Streamlit</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">Project — 04</div>
+      <div class="project-name">Sentiment Analysis Pipeline</div>
+      <p class="project-desc">
+        Full NLP pipeline classifying text as positive, negative, or neutral. 
+        Logistic Regression and Naive Bayes classifiers with TF-IDF vectorisation, 
+        data preprocessing, and end-to-end model evaluation.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">scikit-learn</span>
+        <span class="stack-tag">NLP</span>
+        <span class="stack-tag">TF-IDF</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">Project — 05</div>
+      <div class="project-name">E-Commerce Full Stack App</div>
+      <p class="project-desc">
+        A complete full-stack e-commerce web application built in JavaScript — 
+        featuring product listings, cart management, and a clean, responsive UI. 
+        A real end-to-end product from frontend to backend.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">JavaScript</span>
+        <span class="stack-tag">HTML</span>
+        <span class="stack-tag">CSS</span>
+        <span class="stack-tag">Full Stack</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">Project — 06</div>
+      <div class="project-name">ABES ML Challenge — Health Cost Forecasting</div>
+      <p class="project-desc">
+        Predicting medical insurance charges using EDA and regression models. 
+        Competed in the ABES Machine Learning Challenge (338 teams), building a 
+        full analysis pipeline from data exploration to model evaluation.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">EDA</span>
+        <span class="stack-tag">Regression</span>
+        <span class="stack-tag">Kaggle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">04 — Experience</div>
+  <h2 class="section-title">Where I've <em>been</em></h2>
+  <div class="exp-list reveal">
+    <div class="exp-item">
+      <div class="exp-date">Oct 2025 — Present</div>
+      <div>
+        <div class="exp-role">Event Coordinator</div>
+        <div class="exp-org">ECell ABES EC</div>
+        <ul class="exp-points">
+          <li>Plan and execute workshops, seminars, and networking events to foster entrepreneurship on campus.</li>
+          <li>Part of the team that represented ABES at E-Summit 2025, IIT Bombay — secured AIR 56 out of 4000+ teams in the NEC Advanced Track.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">May 2024 — Nov 2025</div>
+      <div>
+        <div class="exp-role">Event Intern → Event Coordinator</div>
+        <div class="exp-org">ECell ABES EC</div>
+        <ul class="exp-points">
+          <li>Organised sessions on tech entrepreneurship, startup pitches, and innovation challenges.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">Jun – Jul 2025</div>
+      <div>
+        <div class="exp-role">AI Virtual Intern (PBEL)</div>
+        <div class="exp-org">IBM – NASSCOM · Remote</div>
+        <ul class="exp-points">
+          <li>Built AI projects applying theoretical ML concepts to real-world IBM Cloud scenarios.</li>
+          <li>Worked on model training, deployment pipelines, and scenario-based AI selection.</li>
+          <li>Developed a problem-solving mindset with a focus on ethical, impactful AI solutions.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">Oct – Nov 2024</div>
+      <div>
+        <div class="exp-role">Open Source Contributor</div>
+        <div class="exp-org">GirlScript Summer of Code (GSSoC)</div>
+        <ul class="exp-points">
+          <li>Contributed to impactful projects, practising version control and collaborative development.</li>
+          <li>Improved both technical skills and cross-team communication across open-source teams.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ACHIEVEMENTS -->
+<section>
+  <div class="section-label">05 — Achievements</div>
+  <h2 class="section-title">Proud <em>moments</em></h2>
+  <div class="achievements-row reveal">
+    <div class="achievement-card">
+      <div class="achievement-icon">🏛</div>
+      <div>
+        <div class="achievement-title">Harvard HPAIR 2025</div>
+        <div class="achievement-sub">Selected for the Harvard Project for Asian and International Relations at Harvard University — one of Asia's most prestigious student conferences.</div>
+      </div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🥇</div>
+      <div>
+        <div class="achievement-title">AIR 56 — IIT Bombay NEC</div>
+        <div class="achievement-sub">E-Summit 2025 National Entrepreneurship Challenge. Ranked 56th nationally out of 4,000+ competing teams in the Advanced Track.</div>
+      </div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🤖</div>
+      <div>
+        <div class="achievement-title">Google AI Agents Intensive</div>
+        <div class="achievement-sub">Completed Google's 5-Day AI Agents Intensive on Kaggle (Dec 2025). Attended seminars, studied white papers, and shipped the SCAA capstone agent.</div>
+      </div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🎓</div>
+      <div>
+        <div class="achievement-title">IBM AI Virtual Internship</div>
+        <div class="achievement-sub">PBEL-equivalent certification from IBM Mooc (Jul 2025). Credential: e8cc35f330b949adb8cdd2927ef3c8f0</div>
+      </div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🐍</div>
+      <div>
+        <div class="achievement-title">HCL GUVI Python Certification</div>
+        <div class="achievement-sub">Introduction to Programming Using Python. Issued Jun 2025. Credential: 5R07U998H0l19077s4</div>
+      </div>
+    </div>
+    <div class="achievement-card">
+      <div class="achievement-icon">🏷</div>
+      <div>
+        <div class="achievement-title">Startup Auction 2.0 — Unstop</div>
+        <div class="achievement-sub">Certificate of Participation (Feb 2026). Credential: b8544d44-4b72-4370-a6bd-d996484ca576</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-label">06 — Contact</div>
+  <h2 class="section-title">Let's <em>connect</em></h2>
+  <p class="contact-tagline">Open to internships, collaborations, and conversations.</p>
+  <div class="contact-links">
+    <a href="mailto:yshrishti39@gmail.com" class="contact-link">✉ Email</a>
+    <a href="https://www.linkedin.com/in/yadav-shrishti/" target="_blank" class="contact-link">in LinkedIn</a>
+    <a href="https://github.com/SHRISHTI1414" target="_blank" class="contact-link">⌥ GitHub</a>
+    <a href="https://www.kaggle.com/shrissshtayyyy" target="_blank" class="contact-link">◈ Kaggle</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Shrishti Yadav. Designed & built with intention.</p>
+  <p>Delhi, India · Available for opportunities</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+    ring.style.transform = `translate(${rx - 16}px, ${ry - 16}px)`;
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
